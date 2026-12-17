@@ -1,0 +1,437 @@
+/* General */
+* {
+  box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html, body{
+    overscroll-behavior-y: none;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: #f5f5f5;
+    overflow-x: hidden;
+}
+
+main{
+    display: grid;
+    grid-auto-rows: auto auto auto;
+    
+    align-items: start;
+    gap: 0px;
+    padding: 0;
+}
+
+#jkd{
+    scroll-margin-top: 200px;
+}
+
+#experiences_anchor{
+    scroll-margin-top: 200px;
+}
+/* Navigation */
+
+    /* Navbar */
+nav{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}    
+
+.navbar{
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    background-color: #f5f5f5;
+    box-shadow: 0px 1px 20px;
+}
+
+.navbar_content > li > a{
+    text-decoration: none;
+    color: #F5F5F5;
+}
+
+.navbar_content > li:hover{
+    text-decoration: underline;
+}
+    
+/* Dropdown */
+.dropbtn{
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    width: fit-content; 
+    border: none;
+    background-color: transparent;
+}
+
+.dropbtn::after{
+    content: "";
+  position: absolute;
+  top: 0;
+  left: -10px;
+  right: -10px;
+  bottom: -24px; /* Covers the 16px bottom padding + extra overlap into the box */
+  background: transparent;
+}
+
+.jayden_sliding_dropdown_about_us{
+    position: absolute;
+    top: 100%;
+    z-index: 1;
+
+    width: 100%;
+    background-color: #f5f5f5;
+    box-shadow: 0px 1px 20px;
+    border-top: none;
+
+    display: flex;
+    flex-direction: row;
+    justify-self: center;
+
+    opacity: 0;
+    
+    transform: translateY(-100%); /* Starts 20px higher */
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.current_page_hoverstate{
+text-decoration: underline;
+}
+
+.dropbtn:hover, .nav_button:hover{
+text-decoration: underline;
+}
+
+.dropdown_text_links:not(.current_page_hoverstate):hover{
+opacity: 80%;
+}
+
+
+.jayden_sliding_dropdown_about_us::before{
+    content: "";
+  position: absolute;
+  top: 0;
+  left: -15px;
+  right: -15px;
+  bottom: -15px;
+  z-index: -1;
+  background: transparent;
+}
+
+nav:has(.dropbtn:hover) .jayden_sliding_dropdown_about_us, .jayden_sliding_dropdown_about_us:hover{
+    opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.logo{
+    animation: spin auto linear;
+    animation-timeline: scroll();
+}
+
+@keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+/* Images */
+img{
+    object-fit: cover;
+}
+
+.jayden_about_hero_image{
+    grid-column: span 4;
+    width: 100%;
+    height: auto;
+    display: block;
+    
+}
+
+/* Typography */
+h1 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-optical-sizing: auto;
+   font-size: clamp(1.75rem, 4vw + 1rem, 3.5rem);
+  font-weight: 999;
+  font-style: normal;
+  color: #333333;
+  text-decoration: none;
+}
+h2{
+  font-family: Arial, Helvetica, sans-serif;
+  font-optical-sizing: auto;
+   font-size: 1.2rem;
+  font-weight: 999;
+  font-style: normal;
+  color: #333333;
+  text-decoration: none;
+}
+.dropbtn, a:not(.back_text_anchor) {
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  color: #333333;
+  text-decoration: none;
+}
+
+.back_text_anchor{
+    font-family: Arial, Helvetica, sans-serif;
+  font-optical-sizing: auto;
+  color: #333333;
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 400;
+  font-style: normal;
+  opacity: 80%;
+
+}
+
+h3 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-optical-sizing: auto;
+   font-size: 1.1rem;
+  font-weight: 999;
+  font-style: normal;
+  color: #333333;
+  text-decoration: none;
+}
+p {
+  font-family: Arial, Helvetica, sans-serif;
+  font-optical-sizing: auto;
+   font-size: clamp(.9rem, 1.5vw + 0.5rem, 1rem);
+  font-weight: 400;
+  font-style: normal;
+  color: #333333;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.jayden_copyright {
+  font-family: Arial, Helvetica, sans-serif;
+  font-optical-sizing: auto;
+   font-size: .8rem;
+  font-weight: 700;
+  font-style: normal;
+  color: #333333;
+  text-decoration: none;
+  
+}
+
+
+.jayden_footer_link > li > a {
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-optical-sizing: auto;
+   font-size: .9rem;
+  font-weight: 600;
+  font-style: normal;
+  color: #333333;
+  text-decoration: none;;
+}
+
+.jayden_footer_link > li > a:hover{
+    opacity: 80%;
+}
+
+ul, ol {
+  padding-left: 0;
+  list-style: none;
+}
+
+
+
+/* Footer*/
+footer{
+    width: 100%;
+    display: grid;
+    
+    background-color: #f5f5f5;
+    margin: 0;
+}
+
+
+
+/* Barrel Roll */
+
+@keyframes barrelRoll{
+    0%{
+        transform: rotate(0deg);
+    }
+    100%{
+        transform: rotate(360deg);
+    }
+}
+
+.do-barrel-roll{
+    animation: barrelRoll 3s ease-in-out;
+}
+
+.barrel_button {
+  color: #333333;
+  border: none;
+  cursor: pointer;
+  background-color: transparent;
+  justify-self: left;
+  opacity: 20%;
+  
+}
+
+.text-trigger {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: .9em;
+  font-weight: 575;
+  color: #333333;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.text-trigger:hover{
+    opacity: 80%;
+}
+
+/* 1. Smooth Open & Close Animation for <dialog> */
+dialog#lightbox {
+  border: none;
+  border-radius: 8px;
+  padding: 0;
+  max-width: 90vw;
+  max-height: 90vh;
+  background: transparent;
+  
+  /* Closed state */
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.25s ease, transform 0.25s ease, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+}
+
+/* Open state */
+dialog#lightbox[open] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Starting point right as the dialog opens */
+@starting-style {
+  dialog#lightbox[open] {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* Backdrop fade transition */
+dialog#lightbox::backdrop {
+  background: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0px);
+  transition: background 0.25s ease, backdrop-filter 0.25s ease, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+}
+
+dialog#lightbox[open]::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(2px);
+}
+
+@starting-style {
+  dialog#lightbox[open]::backdrop {
+    background: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+/* 2. Image crossfade when clicking Next / Previous */
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 75vh;
+  display: block;
+  opacity: 1;
+  transition: opacity 0.18s ease-in-out;
+}
+
+.lightbox-content img.fade-out {
+  opacity: 0;
+}
+
+/* 3. Footer layout for Caption & Counter */
+.lightbox-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  gap: 16px;
+  font-size: 14px;
+  color: #333;
+}
+
+#lightboxCaption {
+  margin: 0;
+  text-align: left;
+}
+
+#lightboxCounter {
+  font-weight: bold;
+  white-space: nowrap;
+  color: #666;
+}
+
+
+.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+}
+
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.nav-btn:hover {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.prev-btn {
+  left: 16px;
+}
+
+.next-btn {
+  right: 16px;
+}
+
