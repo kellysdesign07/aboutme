@@ -1,2 +1,0 @@
-# aboutme
-Jayden about me
